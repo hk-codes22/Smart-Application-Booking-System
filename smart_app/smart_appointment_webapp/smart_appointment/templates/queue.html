@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Waiting Queue – Smart Appointment{% endblock %}
+{% block body %}
+
+<nav>
+  <a class="brand" href="{{ url_for('dashboard') }}">Smart<span>Appt</span></a>
+  <div class="nav-links">
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('book') }}">Book</a>
+    <a href="{{ url_for('queue') }}" class="active">Queue</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  <h1 class="page-title">Priority Waiting Queue</h1>
+
+  <div class="card" style="padding:0; overflow:hidden;">
+    {% if queue %}
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Time</th>
+          <th>Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in queue %}
+        <tr>
+          <td style="color:var(--muted); font-size:.85rem">{{ loop.index }}</td>
+          <td><strong>{{ entry[1] }}</strong></td>
+          <td>{{ entry[2] }}</td>
+          <td>{{ entry[3] }}</td>
+          <td>
+            {% if entry[0] == 1 %}
+              <span class="badge badge-emergency">🚨 Emergency</span>
+            {% else %}
+              <span class="badge badge-normal">✅ Normal</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <p>The waiting queue is currently empty.</p>
+      <a href="{{ url_for('dashboard') }}" class="btn btn-outline">Back to Dashboard</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

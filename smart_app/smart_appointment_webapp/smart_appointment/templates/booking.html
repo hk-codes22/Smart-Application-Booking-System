@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment – Smart Appointment{% endblock %}
+{% block body %}
+
+<nav>
+  <a class="brand" href="{{ url_for('dashboard') }}">Smart<span>Appt</span></a>
+  <div class="nav-links">
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('book') }}" class="active">Book</a>
+    <a href="{{ url_for('queue') }}">Queue</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="alert alert-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <h1 class="page-title">Book an Appointment</h1>
+
+  <div class="card" style="max-width:520px;">
+    <form method="POST">
+      <div class="form-group">
+        <label>Select Doctor</label>
+        <select name="doctor_id" required>
+          <option value="" disabled selected>-- Choose a doctor --</option>
+          {% for d in doctors %}
+          <option value="{{ d.id }}">{{ d.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Time Slot</label>
+        <input type="text" name="time" placeholder="e.g. 10AM or 2PM" required>
+        <p style="font-size:.8rem; color:var(--muted); margin-top:.3rem">Format: 10AM, 2PM, 11AM …</p>
+      </div>
+      <div class="form-group">
+        <label>Priority</label>
+        <select name="priority" required>
+          <option value="" disabled selected>-- Select priority --</option>
+          <option value="1">🚨 Emergency</option>
+          <option value="2">✅ Normal</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:.8rem; margin-top:.5rem;">
+        <button type="submit" class="btn btn-primary">Confirm Booking</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline">Back</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
